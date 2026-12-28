@@ -14,7 +14,7 @@ with Android 9 or later should work, but have not been tried.
 
 | PC | What runs there | Status |
 |---|---|---|
-| Windows 11 | [gud-windows-driver](https://github.com/1linux/gud-windows-driver) with `GudPhone.exe` | Extended desktop and turning the device work. Phone support is in the branch `android-tunnel`, which is not published yet. |
+| Windows 11 | [gud-windows-driver](https://github.com/1linux/gud-windows-driver) with `GudPhone.exe` | Extended desktop and turning the device work. There is no release yet, so build the driver yourself. |
 | Linux | `gud-aoa-bridge` with the kernel driver `gud` | Extended desktop and turning the device work in GNOME, so far only tested in a virtual machine. The bridge is not published yet. |
 | Linux without the bridge | Extension of the kernel driver `gud` | planned |
 

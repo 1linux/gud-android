@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="landscape">Querformat</string>
+    <string name="portrait">Hochformat</string>
+    <string name="automatic">Automatisch</string>
+    <string name="minimize">Minimieren</string>
+    <string name="close">Schließen</string>
+    <string name="minimize_on_turn">Beim Drehen minimieren</string>
+    <string name="connected">Verbunden</string>
+    <string name="waiting">Warte auf PC</string>
+    <string name="picture">%1$d x %2$d, %3$d Bilder/s</string>
+    <string name="not_permitted">USB-Zugriff ist nicht erlaubt</string>
+    <string name="pc_silent">USB ist verbunden, der PC meldet sich noch nicht</string>
+    <string name="replug">Bitte das Kabel neu anstecken</string>
+    <string name="cannot_open">USB lässt sich nicht öffnen</string>
+    <string name="last_error">Letzter Fehler: %1$s</string>
+    <string name="usb_disconnected">USB-Verbindung getrennt</string>
+    <string name="channel">Verbindung</string>
+    <string name="ready">Bereit als Bildschirm</string>
+</resources>

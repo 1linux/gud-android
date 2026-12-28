@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'de.gudaoa.display'
+    compileSdk 28
+    ndkVersion '25.1.8937393'
+    buildToolsVersion '33.0.0'
+    defaultConfig {
+        applicationId 'de.gudaoa.display'
+        minSdk 28
+        targetSdk 28
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+        versionCode 1
+        versionName '0.1'
+    }
+    externalNativeBuild {
+        cmake { path 'src/main/cpp/CMakeLists.txt'; version '3.22.1' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    // Distributed as an APK, not through Google Play.
+    lint { disable 'ExpiredTargetSdkVersion' }
+    kotlinOptions { jvmTarget = '1.8' }
+}

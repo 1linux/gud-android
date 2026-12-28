@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">GUD Display</string>
+    <string name="landscape">Landscape</string>
+    <string name="portrait">Portrait</string>
+    <string name="automatic">Automatic</string>
+    <string name="minimize">Minimize</string>
+    <string name="close">Close</string>
+    <string name="minimize_on_turn">Minimize when turned</string>
+    <string name="connected">Connected</string>
+    <string name="waiting">Waiting for PC</string>
+    <string name="picture">%1$d x %2$d, %3$d frames/s</string>
+    <string name="not_permitted">USB access is not allowed</string>
+    <string name="pc_silent">USB is connected, but the PC does not answer yet</string>
+    <string name="replug">Please plug the cable in again</string>
+    <string name="cannot_open">USB cannot be opened</string>
+    <string name="last_error">Last error: %1$s</string>
+    <string name="usb_disconnected">USB disconnected</string>
+    <string name="channel">Connection</string>
+    <string name="ready">Ready as a display</string>
+</resources>

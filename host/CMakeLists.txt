@@ -1,0 +1,52 @@
+cmake_minimum_required(VERSION 3.21)
+project(gud_aoa_host C CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo)
+endif()
+option(GUD_FUZZ "Build the libFuzzer target (Clang) with ASan and UBSan" OFF)
+if(GUD_FUZZ)
+  add_compile_options(-fsanitize=address,undefined,fuzzer-no-link -fno-sanitize-recover=all -fno-omit-frame-pointer)
+  add_link_options(-fsanitize=address,undefined)
+endif()
+
+find_package(PkgConfig REQUIRED)
+find_package(Threads REQUIRED)
+pkg_check_modules(USB REQUIRED IMPORTED_TARGET libusb-1.0)
+pkg_check_modules(LZ4 REQUIRED IMPORTED_TARGET liblz4)
+
+add_subdirectory(../protocol protocol)
+add_compile_options(-Wall -Wextra)
+
+add_library(aoa STATIC aoa/aoa.cpp aoa/tunnel_client.cpp)
+target_include_directories(aoa PUBLIC aoa)
+target_link_libraries(aoa PUBLIC PkgConfig::USB gud_tunnel)
+
+# The device core of the Android app, for tests on the PC.
+set(app ${CMAKE_CURRENT_SOURCE_DIR}/../android/app/src/main/cpp)
+add_library(gud_device STATIC ${app}/device.cpp)
+target_include_directories(gud_device PUBLIC ${app})
+target_link_libraries(gud_device PUBLIC gud_tunnel PkgConfig::LZ4 Threads::Threads)
+
+add_executable(gud-aoa-switch tools/gud-aoa-switch.cpp)
+target_link_libraries(gud-aoa-switch PRIVATE aoa)
+add_executable(gud-aoa-send tools/gud-aoa-send.cpp)
+target_include_directories(gud-aoa-send PRIVATE ${app})
+target_link_libraries(gud-aoa-send PRIVATE aoa PkgConfig::LZ4)
+
+enable_testing()
+add_executable(device_test tests/device_test.cpp)
+target_link_libraries(device_test PRIVATE gud_device)
+add_test(NAME device COMMAND device_test)
+add_executable(fake_device tests/fake_device.cpp)
+target_link_libraries(fake_device PRIVATE gud_device)
+add_test(NAME send_tcp COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tests/send_tcp.sh
+  $<TARGET_FILE:fake_device> $<TARGET_FILE:gud-aoa-send>)
+
+if(GUD_FUZZ)
+  add_executable(device_fuzz tests/device_fuzz.cpp)
+  target_link_libraries(device_fuzz PRIVATE gud_device)
+  target_link_options(device_fuzz PRIVATE -fsanitize=fuzzer)
+endif()

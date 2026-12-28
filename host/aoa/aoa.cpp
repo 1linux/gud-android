@@ -20,7 +20,7 @@ const char* const kStrings[] = {
     "GUD Display",                        // model
     "GUD display over Android accessory",  // description
     "1",                                  // version, always send, old Android versions may restart without it
-    "https://github.com/notro/gud/wiki",  // URI
+    "https://github.com/1linux/gud-android/releases/latest",  // URI
     "1",                                  // serial
 };
 
